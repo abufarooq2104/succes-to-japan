@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>succes to japan - Belajar Bahasa Jepang N5</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Nunito:wght@500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            bgsoft: '#F7F8FC',
+            primary: '#6B63FF',
+            primaryDark: '#554BFF',
+            primaryLight: '#EEEDFF',
+            amberWarm: '#FF9F1C',
+            amberSoft: '#FFF3E0',
+            emeraldSoft: '#2EC4B6',
+            emeraldLight: '#E6F9F7',
+            ink: '#1E2433',
+            muted: '#7B849B'
+          },
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', '"Nunito"', '"Noto Sans JP"', 'sans-serif'],
+            jp: ['"Noto Sans JP"', '"Nunito"', 'sans-serif']
+          },
+          boxShadow: {
+            card: '0 8px 24px -6px rgba(107, 99, 255, 0.08), 0 2px 6px -1px rgba(30, 36, 51, 0.04)',
+            float: '0 12px 30px -8px rgba(107, 99, 255, 0.35)',
+            nav: '0 -4px 20px rgba(30, 36, 51, 0.06)'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      box-sizing: border-box;
+    }
+
+    body {
+      background-color: #E9ECF5;
+      color: #1E2433;
+      margin: 0;
+      padding: 0;
+      font-family: 'Plus Jakarta Sans', 'Nunito', 'Noto Sans JP', sans-serif;
+    }
+
+    /* App Container: centered phone frame on desktop, full width on mobile/WebView */
+    #app-shell {
+      max-width: 480px;
+      margin: 0 auto;
+      min-height: 100vh;
+      background-color: #F7F8FC;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
+      overflow-x: hidden;
+    }
+
+    /* Hide scrollbars nicely for horizontal tabs */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Gradients */
+    .bg-primary-gradient {
+      background: linear-gradient(135deg, #7B61FF 0%, #6B63FF 100%);
+    }
+    .bg-amber-gradient {
+      background: linear-gradient(135deg, #FFB703 0%, #FF9F1C 100%);
+    }
+    .bg-emerald-gradient {
+      background: linear-gradient(135deg, #38D9C0 0%, #2EC4B6 100%);
+    }
+
+    /* 3D Flashcard Flip Animation */
+    .flashcard-scene {
+      perspective: 1000px;
+      width: 100%;
+      height: 290px;
+    }
+    .flashcard-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform-style: preserve-3d;
+      cursor: pointer;
+    }
+    .flashcard-inner.is-flipped {
+      transform: rotateY(180deg);
+    }
+    .flashcard-face {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      -webkit-backface-visibility: hidden;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      box-shadow: 0 12px 30px -8px rgba(107, 99, 255, 0.14);
+    }
+    .flashcard-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Smooth tab & modal transitions */
+    .fade-in {
+      animation: fadeIn 0.25s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .pop-in {
+      animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.92); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    /* Progress bar smooth transition */
+    .progress-fill {
+      transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    /* Fixed Bottom Nav centered inside app-shell width */
+    #bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      z-index: 40;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-shell">
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden px-5 py-2.5 rounded-full bg-ink text-white text-xs font-bold shadow-lg flex items-center gap-2 transition-all">
+      <i id="toast-icon" class="fa-solid fa-circle-check text-emeraldSoft"></i>
+      <span id="toast-text">Tersimpan!</span>
+    </div>
+
+    <!-- Top Content Area (Views injected/toggled here) -->
+    <main id="main-content" class="px-5 pt-6 pb-4">
+      <!-- ==================== 1. BERANDA (HOME) ==================== -->
+      <section id="view-home" class="space-y-5 fade-in">
+        <!-- Greeting Header -->
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-2xl font-extrabold text-ink tracking-tight">Konnichiwa! <span class="inline-block animate-bounce">👋</span></h1>
+            <p class="text-xs font-semibold text-muted mt-0.5">Ayo lanjutkan petualangan <span class="text-primary font-bold">succes to japan</span></p>
+          </div>
+          <button onclick="switchTab('profile')" class="w-11 h-11 rounded-full bg-primary-gradient text-white flex items-center justify-center shadow-float active:scale-95 transition">
+            <span class="font-jp font-bold text-lg">日</span>
+          </button>
+        </div>
+
+        <!-- Current Streak & Stars Card -->
+        <div class="bg-white rounded-[24px] p-4 shadow-card flex items-center justify-between relative overflow-hidden">
+          <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-amberSoft opacity-70"></div>
+          <div class="space-y-1 z-10">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-muted">Streak Saat Ini</span>
+            <div class="flex items-center gap-2">
+              <div class="w-9 h-9 rounded-2xl bg-amberSoft flex items-center justify-center text-amberWarm text-lg">
+                <i class="fa-solid fa-fire"></i>
+              </div>
+              <div>
+                <span id="home-streak" class="text-2xl font-extrabold text-ink">1</span>
+                <span class="text-sm font-bold text-muted ml-1">Hari</span>
+              </div>
+            </div>
+            <p class="text-[11px] font-semibold text-muted">Pertahankan belajar setiap hari!</p>
+          </div>
+
+          <div class="z-10 flex flex-col items-end gap-2">
+            <div class="px-3 py-1.5 rounded-full bg-amberSoft border border-amber-200 flex items-center gap-1.5">
+              <i class="fa-solid fa-star text-amberWarm text-xs"></i>
+              <span id="home-stars" class="text-sm font-extrabold text-ink">0</span>
+              <span class="text-[10px] font-bold text-amber-700">XP</span>
+            </div>
+            <span id="home-level-badge" class="px-2.5 py-1 rounded-full bg-primaryLight text-primary text-[10px] font-extrabold">Lv. 1 Pemula</span>
+          </div>
+        </div>
+
+        <!-- Continue Learning Hero Card -->
+        <div class="bg-white rounded-[24px] p-5 shadow-card space-y-4">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-ink">Lanjutkan Belajar</h2>
+            <span class="text-[11px] font-bold text-primary bg-primaryLight px-2.5 py-1 rounded-full">JLPT N5</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-16 h-16 rounded-2xl bg-primary-gradient text-white flex flex-col items-center justify-center shadow-float shrink-0">
+              <span id="continue-icon" class="font-jp text-3xl font-bold leading-none">あ</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 id="continue-title" class="text-base font-extrabold text-ink truncate">Hiragana Dasar</h3>
+              <p id="continue-desc" class="text-xs font-medium text-muted">46 huruf dasar bahasa Jepang</p>
+              <div class="mt-2.5 flex items-center gap-2">
+                <div class="flex-1 h-2 bg-slate-100 rounded-full overflow-hidden">
+                  <div id="continue-bar" class="h-full bg-emerald-gradient rounded-full progress-fill" style="width: 10%"></div>
+                </div>
+                <span id="continue-pct" class="text-[11px] font-extrabold text-ink">0%</span>
+              </div>
+            </div>
+          </div>
+          <button onclick="openLessonModule(state.lastModule || 'hiragana')" class="w-full py-3 rounded-full bg-primary-gradient text-white text-sm font-extrabold shadow-float active:scale-[0.98] transition flex items-center justify-center gap-2">
+            <span>Lanjutkan Sekarang</span>
+            <i class="fa-solid fa-arrow-right text-xs"></i>
+          </button>
+        </div>
+
+        <!-- Quick Actions: Flashcard & Quiz -->
+        <div class="grid grid-cols-2 gap-3">
+          <button onclick="openLessonModule('flashcard')" class="bg-white rounded-[20px] p-3.5 shadow-card flex items-center gap-3 text-left active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-emeraldLight text-emeraldSoft flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-layer-group"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">Flashcard</div>
+              <div class="text-[10px] font-semibold text-muted">Latih hafalan</div>
+            </div>
+          </button>
+          <button onclick="switchTab('quiz')" class="bg-white rounded-[20px] p-3.5 shadow-card flex items-center gap-3 text-left active:scale-95 transition">
+            <div class="w-10 h-10 rounded-xl bg-amberSoft text-amberWarm flex items-center justify-center text-lg shrink-0">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold text-ink">Kuis N5</div>
+              <div class="text-[10px] font-semibold text-muted">Raih +10 XP</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Materi Utama List -->
+        <div class="space-y-3">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-extrabold text-ink">Materi Utama</h2>
+            <button onclick="switchTab('lessons')" class="text-xs font-bold text-primary">Lihat Semua</button>
+          </div>
+          <div id="home-lessons-list" class="space-y-3">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 2. BELAJAR (LESSONS) ==================== -->
+      <section id="view-lessons" class="hidden space-y-4 fade-in">
+        <div class="flex items-center justify-between">
+          <div>
+            <h1 class="text-xl font-extrabold text-ink">Modul Belajar</h1>
+            <p class="text-xs font-semibold text-muted">Pilih materi JLPT N5 & tekan untuk mendengar</p>
+          </div>
+        </div>
+
+        <!-- Horizontal Scroll Tabs -->
+        <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1" id="lesson-tabs">
+          <button data-mod="hiragana" onclick="setLessonModule('hiragana')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition">あ Hiragana</button>
+          <button data-mod="katakana" onclick="setLessonModule('katakana')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition">ア Katakana</button>
+          <button data-mod="kanji" onclick="setLessonModule('kanji')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition">漢 Kanji N5</button>
+          <button data-mod="kotoba" onclick="setLessonModule('kotoba')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition">語 Kotoba</button>
+          <button data-mod="bunpou" onclick="setLessonModule('bunpou')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition">文 Bunpou</button>
+          <button data-mod="flashcard" onclick="setLessonModule('flashcard')" class="lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold transition"><i class="fa-solid fa-clone mr-1"></i>Flashcard</button>
+        </div>
+
+        <!-- Dynamic Lesson Content Container -->
+        <div id="lesson-container" class="space-y-4">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- ==================== 3. KUIS & HADIAH (QUIZ & REWARDS) ==================== -->
+      <section id="view-quiz" class="hidden space-y-5 fade-in">
+        <!-- Sub-switcher: Kuis vs Hadiah -->
+        <div class="bg-white p-1.5 rounded-full shadow-card flex">
+          <button id="subtab-quiz-btn" onclick="setQuizSubTab('quiz')" class="flex-1 py-2 rounded-full text-xs font-extrabold bg-primary-gradient text-white transition">
+            <i class="fa-solid fa-circle-question mr-1"></i> Kuis Interaktif
+          </button>
+          <button id="subtab-rewards-btn" onclick="setQuizSubTab('rewards')" class="flex-1 py-2 rounded-full text-xs font-extrabold text-muted transition">
+            <i class="fa-solid fa-award mr-1"></i> Hadiah & Lencana
+          </button>
+        </div>
+
+        <!-- QUIZ PANEL -->
+        <div id="panel-quiz" class="space-y-4">
+          <!-- Category Setup Screen -->
+          <div id="quiz-setup" class="bg-white rounded-[24px] p-5 shadow-card space-y-4">
+            <div class="text-center space-y-1">
+              <div class="w-14 h-14 mx-auto rounded-2xl bg-primaryLight text-primary flex items-center justify-center text-2xl mb-2">
+                <i class="fa-solid fa-bolt"></i>
+              </div>
+              <h2 class="text-lg font-extrabold text-ink">Uji Kemampuan N5</h2>
+              <p class="text-xs font-medium text-muted">Pilih kategori kuis & kumpulkan <span class="text-amberWarm font-bold">+10 XP</span> tiap jawaban benar!</p>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <button onclick="selectQuizCategory('mixed', this)" class="quiz-cat-btn col-span-2 p-3 rounded-2xl border-2 border-primary bg-primaryLight text-primary text-xs font-extrabold flex items-center justify-center gap-2 transition">
+                <i class="fa-solid fa-shuffle"></i> Campuran (Semua N5)
+              </button>
+              <button onclick="selectQuizCategory('hiragana', this)" class="quiz-cat-btn p-3 rounded-2xl border-2 border-slate-100 bg-slate-50 text-ink text-xs font-bold transition">あ Hiragana</button>
+              <button onclick="selectQuizCategory('katakana', this)" class="quiz-cat-btn p-3 rounded-2xl border-2 border-slate-100 bg-slate-50 text-ink text-xs font-bold transition">ア Katakana</button>
+              <button onclick="selectQuizCategory('kanji', this)" class="quiz-cat-btn p-3 rounded-2xl border-2 border-slate-100 bg-slate-50 text-ink text-xs font-bold transition">漢 Kanji N5</button>
+              <button onclick="selectQuizCategory('kotoba', this)" class="quiz-cat-btn p-3 rounded-2xl border-2 border-slate-100 bg-slate-50 text-ink text-xs font-bold transition">語 Kotoba N5</button>
+            </div>
+
+            <button onclick="startQuiz()" class="w-full py-3.5 rounded-full bg-primary-gradient text-white text-sm font-extrabold shadow-float active:scale-[0.98] transition">
+              Mulai Kuis (5 Soal)
+            </button>
+          </div>
+
+          <!-- Active Quiz Card (Hidden until started) -->
+          <div id="quiz-active" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+              <button onclick="quitQuiz()" class="w-9 h-9 rounded-full bg-white shadow-card text-muted flex items-center justify-center">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+              <div class="flex-1 h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="quiz-progress-bar" class="h-full bg-primary-gradient rounded-full progress-fill" style="width: 20%"></div>
+              </div>
+              <span id="quiz-counter" class="text-xs font-extrabold text-muted">1 / 5</span>
+            </div>
+
+            <div class="bg-white rounded-[24px] p-6 shadow-card text-center space-y-4">
+              <span id="quiz-q-badge" class="inline-block px-3 py-1 rounded-full bg-primaryLight text-primary text-[10px] font-extrabold uppercase tracking-wider">Hiragana</span>
+              <h3 id="quiz-q-instruction" class="text-sm font-bold text-muted">Apa bacaan / arti dari karakter ini?</h3>
+              <div class="py-4 flex flex-col items-center justify-center gap-2">
+                <div id="quiz-q-prompt" class="font-jp text-6xl font-black text-ink">あ</div>
+                <button id="quiz-audio-btn" onclick="speakText(currentQuizQuestion.audio || currentQuizQuestion.prompt)" class="px-3 py-1 rounded-full bg-slate-100 text-muted text-xs font-bold flex items-center gap-1.5 active:scale-95 transition">
+                  <i class="fa-solid fa-volume-high text-primary"></i> Dengar
+                </button>
+              </div>
+
+              <div id="quiz-options" class="grid grid-cols-2 gap-3 pt-2">
+                <!-- Options injected by JS -->
+              </div>
+            </div>
+
+            <!-- Feedback banner -->
+            <div id="quiz-feedback" class="hidden rounded-[20px] p-4 flex items-center gap-3">
+              <div id="quiz-feedback-icon" class="w-9 h-9 rounded-full flex items-center justify-center text-white text-base shrink-0"></div>
+              <div class="flex-1">
+                <div id="quiz-feedback-title" class="text-sm font-extrabold"></div>
+                <div id="quiz-feedback-desc" class="text-xs font-semibold opacity-90"></div>
+              </div>
+            </div>
+
+            <button id="quiz-action-btn" onclick="handleQuizAction()" disabled class="w-full py-3.5 rounded-full bg-slate-300 text-white text-sm font-extrabold transition">
+              Periksa
+            </button>
+          </div>
+
+          <!-- Quiz Result Screen -->
+          <div id="quiz-result" class="hidden bg-white rounded-[24px] p-6 shadow-card text-center space-y-4 pop-in">
+            <div class="w-20 h-20 mx-auto rounded-full bg-amberSoft flex items-center justify-center text-amberWarm text-4xl shadow-inner">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <h2 class="text-2xl font-extrabold text-ink">Sugoi! Selesai!</h2>
+              <p class="text-xs font-semibold text-muted mt-1">Kamu menyelesaikan kuis dengan luar biasa</p>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="bg-bgsoft rounded-2xl p-3">
+                <div class="text-[10px] font-bold text-muted uppercase">Skor Benar</div>
+                <div id="quiz-res-score" class="text-2xl font-extrabold text-emeraldSoft">5 / 5</div>
+              </div>
+              <div class="bg-amberSoft rounded-2xl p-3">
+                <div class="text-[10px] font-bold text-amber-700 uppercase">XP Didapat</div>
+                <div id="quiz-res-xp" class="text-2xl font-extrabold text-amberWarm">+50 XP</div>
+              </div>
+            </div>
+            <button onclick="quitQuiz()" class="w-full py-3.5 rounded-full bg-primary-gradient text-white text-sm font-extrabold shadow-float active:scale-[0.98] transition">
+              Kembali ke Menu Kuis
+            </button>
+          </div>
+        </div>
+
+        <!-- REWARDS PANEL -->
+        <div id="panel-rewards" class="hidden space-y-4">
+          <!-- Golden Trophy Banner -->
+          <div class="bg-white rounded-[24px] p-5 shadow-card text-center space-y-3 relative overflow-hidden">
+            <div class="w-20 h-20 mx-auto rounded-full bg-amberSoft flex items-center justify-center text-amberWarm text-4xl shadow-sm">
+              <i class="fa-solid fa-trophy"></i>
+            </div>
+            <div>
+              <h2 id="rewards-level-title" class="text-xl font-extrabold text-ink">Level 1 • Pemula</h2>
+              <p class="text-xs font-semibold text-muted">Total <span id="rewards-stars" class="text-amberWarm font-extrabold">0 XP</span> terkumpul</p>
+            </div>
+            <div class="pt-1 space-y-1.5">
+              <div class="flex justify-between text-[11px] font-bold text-muted">
+                <span>Progres Level Berikutnya</span>
+                <span id="rewards-next-xp">0 / 100 XP</span>
+              </div>
+              <div class="h-3 bg-slate-100 rounded-full overflow-hidden">
+                <div id="rewards-level-bar" class="h-full bg-amber-gradient rounded-full progress-fill" style="width: 10%"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Badges Grid -->
+          <div class="space-y-3">
+            <h3 class="text-sm font-extrabold text-ink">Lencana Pencapaian</h3>
+            <div id="badges-grid" class="grid grid-cols-2 gap-3">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== 4. PROFIL (PROFILE) ==================== -->
+      <section id="view-profile" class="hidden space-y-5 fade-in">
+        <!-- Purple Avatar Banner -->
+        <div class="bg-primary-gradient rounded-[28px] p-6 text-white text-center shadow-float relative overflow-hidden">
+          <div class="absolute -top-8 -left-8 w-28 h-28 rounded-full bg-white/10"></div>
+          <div class="absolute -bottom-10 -right-6 w-32 h-32 rounded-full bg-white/10"></div>
+          <div class="w-20 h-20 mx-auto rounded-full bg-white text-primary flex items-center justify-center text-3xl font-black font-jp shadow-lg mb-3 relative z-10">
+            日
+          </div>
+          <h2 class="text-xl font-extrabold relative z-10">Pejuang Jepang</h2>
+          <p id="profile-level-label" class="text-xs font-semibold text-white/85 relative z-10">Level 1 • Pemula N5</p>
+
+          <div class="grid grid-cols-3 gap-2 mt-5 pt-4 border-t border-white/20 relative z-10">
+            <div>
+              <div id="profile-stars" class="text-lg font-extrabold">0</div>
+              <div class="text-[10px] font-semibold text-white/80">Total XP</div>
+            </div>
+            <div>
+              <div id="profile-mastered" class="text-lg font-extrabold">0</div>
+              <div class="text-[10px] font-semibold text-white/80">Hafal</div>
+            </div>
+            <div>
+              <div id="profile-badges" class="text-lg font-extrabold">0</div>
+              <div class="text-[10px] font-semibold text-white/80">Lencana</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Learning Progress per Category -->
+        <div class="bg-white rounded-[24px] p-5 shadow-card space-y-4">
+          <h3 class="text-sm font-extrabold text-ink">Progres Belajar</h3>
+          <div id="profile-progress-list" class="space-y-3.5">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- APK Build Guide Card -->
+        <div class="bg-white rounded-[24px] p-4 shadow-card space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-primaryLight text-primary flex items-center justify-center text-lg shrink-0">
+              <i class="fa-brands fa-android"></i>
+            </div>
+            <div class="flex-1">
+              <h3 class="text-xs font-extrabold text-ink">Panduan Build APK (GitHub)</h3>
+              <p class="text-[11px] font-medium text-muted">Ubah file ini menjadi APK Android langsung dari HP</p>
+            </div>
+          </div>
+          <button onclick="openApkGuide()" class="w-full py-2.5 rounded-full bg-primaryLight text-primary text-xs font-extrabold active:scale-95 transition">
+            Lihat Langkah-langkah
+          </button>
+        </div>
+
+        <!-- Reset Progress -->
+        <button onclick="confirmReset()" class="w-full py-3 rounded-full bg-rose-50 text-rose-600 text-xs font-extrabold border border-rose-100 active:scale-95 transition flex items-center justify-center gap-2">
+          <i class="fa-solid fa-rotate-left"></i> Reset Semua Progres
+        </button>
+      </section>
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav id="bottom-nav" class="bg-white/95 backdrop-blur-md shadow-nav border-t border-slate-100 px-3 pt-2 pb-3 rounded-t-[24px]">
+      <div class="grid grid-cols-4 gap-1">
+        <button onclick="switchTab('home')" data-nav="home" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i class="fa-solid fa-house text-lg mb-0.5"></i>
+          <span class="text-[10px] font-extrabold">Beranda</span>
+        </button>
+        <button onclick="switchTab('lessons')" data-nav="lessons" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i class="fa-solid fa-book-open text-lg mb-0.5"></i>
+          <span class="text-[10px] font-extrabold">Belajar</span>
+        </button>
+        <button onclick="switchTab('quiz')" data-nav="quiz" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i class="fa-solid fa-trophy text-lg mb-0.5"></i>
+          <span class="text-[10px] font-extrabold">Kuis</span>
+        </button>
+        <button onclick="switchTab('profile')" data-nav="profile" class="nav-btn flex flex-col items-center justify-center py-1.5 rounded-2xl transition">
+          <i class="fa-solid fa-user text-lg mb-0.5"></i>
+          <span class="text-[10px] font-extrabold">Profil</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Detail Character / Kanji Modal -->
+    <div id="detail-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="bg-white rounded-[28px] w-full max-w-[360px] p-6 shadow-2xl pop-in space-y-4 text-center relative">
+        <button onclick="closeDetailModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-muted flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <span id="modal-badge" class="inline-block px-3 py-1 rounded-full bg-primaryLight text-primary text-[10px] font-extrabold uppercase">Hiragana</span>
+        <div id="modal-char" class="font-jp text-7xl font-black text-ink py-2">あ</div>
+        <div id="modal-romaji" class="text-2xl font-extrabold text-primary">a</div>
+        <div id="modal-extra" class="text-xs font-semibold text-muted bg-bgsoft rounded-2xl p-3 space-y-1.5 text-left"></div>
+        <div class="flex gap-2.5 pt-1">
+          <button id="modal-audio-btn" class="flex-1 py-3 rounded-full bg-primaryLight text-primary text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i class="fa-solid fa-volume-high"></i> Dengarkan
+          </button>
+          <button id="modal-master-btn" class="flex-1 py-3 rounded-full bg-emerald-gradient text-white text-xs font-extrabold flex items-center justify-center gap-1.5 active:scale-95 transition">
+            <i class="fa-solid fa-check"></i> Sudah Hafal
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- APK Guide Modal -->
+    <div id="apk-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="bg-white rounded-[28px] w-full max-w-[390px] p-6 shadow-2xl pop-in space-y-4 relative max-h-[85vh] overflow-y-auto">
+        <button onclick="closeApkGuide()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-muted flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <div class="flex items-center gap-3">
+          <div class="w-11 h-11 rounded-2xl bg-primary-gradient text-white flex items-center justify-center text-xl">
+            <i class="fa-brands fa-android"></i>
+          </div>
+          <div>
+            <h3 class="text-base font-extrabold text-ink">Build APK di GitHub</h3>
+            <p class="text-[11px] font-semibold text-muted">100% dari HP tanpa laptop</p>
+          </div>
+        </div>
+        <ol class="text-xs text-ink space-y-2.5 list-decimal list-inside leading-relaxed bg-bgsoft p-4 rounded-2xl">
+          <li>Buat repositori baru di <strong>github.com</strong> (misal: <code>succes-to-japan</code>).</li>
+          <li>Masukkan file <strong>index.html</strong> ini ke dalam folder <code>app/src/main/assets/</code>.</li>
+          <li>Tambahkan proyek Android WebView sederhana dan file <code>.github/workflows/build.yml</code>.</li>
+          <li>Buka tab <strong>Actions</strong> di GitHub → tunggu centang hijau → unduh <strong>app-debug.apk</strong> di bagian <em>Artifacts</em>.</li>
+          <li>Ekstrak file ZIP lalu install APK di HP Android kamu!</li>
+        </ol>
+        <button onclick="closeApkGuide()" class="w-full py-3 rounded-full bg-primary-gradient text-white text-xs font-extrabold">Mengerti</button>
+      </div>
+    </div>
+
+    <!-- Custom Confirm Modal (No native alert/confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 z-50 hidden bg-ink/50 backdrop-blur-xs flex items-center justify-center p-5">
+      <div class="bg-white rounded-[28px] w-full max-w-[330px] p-6 shadow-2xl pop-in text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-rose-50 text-rose-500 flex items-center justify-center text-2xl">
+          <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+        <div>
+          <h3 class="text-base font-extrabold text-ink">Reset Semua Progres?</h3>
+          <p class="text-xs font-medium text-muted mt-1">XP, streak, dan daftar huruf yang sudah dihafal akan dikembalikan ke nol.</p>
+        </div>
+        <div class="flex gap-2.5">
+          <button onclick="closeConfirmModal()" class="flex-1 py-2.5 rounded-full bg-slate-100 text-ink text-xs font-extrabold">Batal</button>
+          <button onclick="executeReset()" class="flex-1 py-2.5 rounded-full bg-rose-500 text-white text-xs font-extrabold">Ya, Reset</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // ==================== DATA MATERI JLPT N5 ====================
+    const HIRAGANA = [
+      { c: 'あ', r: 'a' }, { c: 'い', r: 'i' }, { c: 'う', r: 'u' }, { c: 'え', r: 'e' }, { c: 'お', r: 'o' },
+      { c: 'か', r: 'ka' }, { c: 'き', r: 'ki' }, { c: 'く', r: 'ku' }, { c: 'け', r: 'ke' }, { c: 'こ', r: 'ko' },
+      { c: 'さ', r: 'sa' }, { c: 'し', r: 'shi' }, { c: 'す', r: 'su' }, { c: 'せ', r: 'se' }, { c: 'そ', r: 'so' },
+      { c: 'た', r: 'ta' }, { c: 'ち', r: 'chi' }, { c: 'つ', r: 'tsu' }, { c: 'て', r: 'te' }, { c: 'と', r: 'to' },
+      { c: 'な', r: 'na' }, { c: 'に', r: 'ni' }, { c: 'ぬ', r: 'nu' }, { c: 'ね', r: 'ne' }, { c: 'の', r: 'no' },
+      { c: 'は', r: 'ha' }, { c: 'ひ', r: 'hi' }, { c: 'ふ', r: 'fu' }, { c: 'へ', r: 'he' }, { c: 'ほ', r: 'ho' },
+      { c: 'ま', r: 'ma' }, { c: 'み', r: 'mi' }, { c: 'む', r: 'mu' }, { c: 'め', r: 'me' }, { c: 'も', r: 'mo' },
+      { c: 'や', r: 'ya' }, { c: 'ゆ', r: 'yu' }, { c: 'よ', r: 'yo' },
+      { c: 'ら', r: 'ra' }, { c: 'り', r: 'ri' }, { c: 'る', r: 'ru' }, { c: 'れ', r: 're' }, { c: 'ろ', r: 'ro' },
+      { c: 'わ', r: 'wa' }, { c: 'を', r: 'wo' }, { c: 'ん', r: 'n' }
+    ];
+
+    const KATAKANA = [
+      { c: 'ア', r: 'a' }, { c: 'イ', r: 'i' }, { c: 'ウ', r: 'u' }, { c: 'エ', r: 'e' }, { c: 'オ', r: 'o' },
+      { c: 'カ', r: 'ka' }, { c: 'キ', r: 'ki' }, { c: 'ク', r: 'ku' }, { c: 'ケ', r: 'ke' }, { c: 'コ', r: 'ko' },
+      { c: 'サ', r: 'sa' }, { c: 'シ', r: 'shi' }, { c: 'ス', r: 'su' }, { c: 'セ', r: 'se' }, { c: 'ソ', r: 'so' },
+      { c: 'タ', r: 'ta' }, { c: 'チ', r: 'chi' }, { c: 'ツ', r: 'tsu' }, { c: 'テ', r: 'te' }, { c: 'ト', r: 'to' },
+      { c: 'ナ', r: 'na' }, { c: 'ニ', r: 'ni' }, { c: 'ヌ', r: 'nu' }, { c: 'ネ', r: 'ne' }, { c: 'ノ', r: 'no' },
+      { c: 'ハ', r: 'ha' }, { c: 'ヒ', r: 'hi' }, { c: 'フ', r: 'fu' }, { c: 'ヘ', r: 'he' }, { c: 'ホ', r: 'ho' },
+      { c: 'マ', r: 'ma' }, { c: 'ミ', r: 'mi' }, { c: 'ム', r: 'mu' }, { c: 'メ', r: 'me' }, { c: 'モ', r: 'mo' },
+      { c: 'ヤ', r: 'ya' }, { c: 'ユ', r: 'yu' }, { c: 'ヨ', r: 'yo' },
+      { c: 'ラ', r: 'ra' }, { c: 'リ', r: 'ri' }, { c: 'ル', r: 'ru' }, { c: 'レ', r: 're' }, { c: 'ロ', r: 'ro' },
+      { c: 'ワ', r: 'wa' }, { c: 'ヲ', r: 'wo' }, { c: 'ン', r: 'n' }
+    ];
+
+    const KANJI_N5 = [
+      { c: '日', m: 'Matahari / Hari', on: 'ニチ, ジツ', kun: 'ひ, か', ex: '日本 (にほん) = Jepang' },
+      { c: '月', m: 'Bulan', on: 'ゲツ, ガツ', kun: 'つき', ex: '月曜日 (げつようび) = Senin' },
+      { c: '火', m: 'Api', on: 'カ', kun: 'ひ', ex: '火曜日 (かようび) = Selasa' },
+      { c: '水', m: 'Air', on: 'スイ', kun: 'みず', ex: 'お水 (おみず) = Air minum' },
+      { c: '木', m: 'Pohon / Kayu', on: 'モク, ボク', kun: 'き', ex: '木曜日 (もくようび) = Kamis' },
+      { c: '金', m: 'Emas / Uang', on: 'キン, コン', kun: 'かね', ex: 'お金 (おかね) = Uang' },
+      { c: '土', m: 'Tanah', on: 'ド, ト', kun: 'つち', ex: '土曜日 (どようび) = Sabtu' },
+      { c: '人', m: 'Orang', on: 'ジン, ニン', kun: 'ひと', ex: '日本人 (にほんじん) = Orang Jepang' },
+      { c: '山', m: 'Gunung', on: 'サン', kun: 'やま', ex: '富士山 (ふじさん) = Gunung Fuji' },
+      { c: '川', m: 'Sungai', on: 'セン', kun: 'かわ', ex: '川 (かわ) = Sungai' },
+      { c: '大', m: 'Besar', on: 'ダイ, タイ', kun: 'おお(きい)', ex: '大学 (だいがく) = Universitas' },
+      { c: '小', m: 'Kecil', on: 'ショウ', kun: 'ちい(さい)', ex: '小さい (ちいさい) = Kecil' },
+      { c: '中', m: 'Tengah / Dalam', on: 'チュウ', kun: 'なか', ex: '中国 (ちゅうごく) = Tiongkok' },
+      { c: '上', m: 'Atas', on: 'ジョウ', kun: 'うえ', ex: '上手 (じょうず) = Mahir' },
+      { c: '下', m: 'Bawah', on: 'カ, ゲ', kun: 'した', ex: '地下 (ちか) = Bawah tanah' },
+      { c: '本', m: 'Buku / Asal', on: 'ホン', kun: 'もと', ex: '本屋 (ほんや) = Toko buku' },
+      { c: '学', m: 'Belajar', on: 'ガク', kun: 'まな(ぶ)', ex: '学生 (がくせい) = Pelajar' },
+      { c: '生', m: 'Hidup / Lahir', on: 'セイ, ショウ', kun: 'い(きる)', ex: '先生 (せんせい) = Guru' },
+      { c: '先', m: 'Sebelumnya', on: 'セン', kun: 'さき', ex: '先週 (せんしゅう) = Minggu lalu' },
+      { c: '年', m: 'Tahun', on: 'ネン', kun: 'とし', ex: '今年 (ことし) = Tahun ini' }
+    ];
+
+    const KOTOBA_N5 = [
+      { cat: 'Sapaan', items: [
+        { jp: 'こんにちは', r: 'Konnichiwa', m: 'Halo / Selamat siang' },
+        { jp: 'おはよう', r: 'Ohayou', m: 'Selamat pagi' },
+        { jp: 'ありがとう', r: 'Arigatou', m: 'Terima kasih' },
+        { jp: 'すみません', r: 'Sumimasen', m: 'Permisi / Maaf' },
+        { jp: 'さようなら', r: 'Sayounara', m: 'Selamat tinggal' }
+      ]},
+      { cat: 'Angka', items: [
+        { jp: 'いち (一)', r: 'Ichi', m: 'Satu (1)' },
+        { jp: 'に (二)', r: 'Ni', m: 'Dua (2)' },
+        { jp: 'さん (三)', r: 'San', m: 'Tiga (3)' },
+        { jp: 'よん (四)', r: 'Yon', m: 'Empat (4)' },
+        { jp: 'ご (五)', r: 'Go', m: 'Lima (5)' }
+      ]},
+      { cat: 'Warna', items: [
+        { jp: 'あか (赤)', r: 'Aka', m: 'Merah' },
+        { jp: 'あお (青)', r: 'Ao', m: 'Biru' },
+        { jp: 'しろ (白)', r: 'Shiro', m: 'Putih' },
+        { jp: 'くろ (黒)', r: 'Kuro', m: 'Hitam' },
+        { jp: 'みどり (緑)', r: 'Midori', m: 'Hijau' }
+      ]},
+      { cat: 'Makanan', items: [
+        { jp: 'ごはん', r: 'Gohan', m: 'Nasi' },
+        { jp: 'パン', r: 'Pan', m: 'Roti' },
+        { jp: 'みず (水)', r: 'Mizu', m: 'Air' },
+        { jp: 'おちゃ (お茶)', r: 'Ocha', m: 'Teh hijau' },
+        { jp: 'りんご', r: 'Ringo', m: 'Apel' }
+      ]},
+      { cat: 'Kata Kerja Dasar', items: [
+        { jp: 'たべます', r: 'Tabemasu', m: 'Makan' },
+        { jp: 'のみます', r: 'Nomimasu', m: 'Minum' },
+        { jp: 'いきます', r: 'Ikimasu', m: 'Pergi' },
+        { jp: 'みます', r: 'Mimasu', m: 'Melihat / Menonton' },
+        { jp: 'ねます', r: 'Nemasu', m: 'Tidur' }
+      ]}
+    ];
+
+    const BUNPOU_N5 = [
+      { p: '～は～です', title: 'Topik & Predikat (Adalah)', desc: 'Digunakan untuk memperkenalkan diri atau menyatakan bahwa subjek (A) adalah (B).', exJp: 'わたしは がくせいです。', exR: 'Watashi wa gakusei desu.', exM: 'Saya adalah pelajar.' },
+      { p: '～の', title: 'Kepemilikan / Keterangan', desc: 'Menghubungkan dua kata benda, biasanya berarti "milik" atau menerangkan asal.', exJp: 'これは わたしの ほんです。', exR: 'Kore wa watashi no hon desu.', exM: 'Ini adalah buku saya.' },
+      { p: '～ます / ～ません', title: 'Kata Kerja Sopan', desc: 'Akhiran -masu untuk kalimat positif sopan (akan/rutin), dan -masen untuk bentuk negatif.', exJp: 'まいにち にほんごを べんきょうします。', exR: 'Mainichi nihongo o benkyou shimasu.', exM: 'Setiap hari saya belajar bahasa Jepang.' },
+      { p: '～に / ～へ', title: 'Partikel Arah Tujuan', desc: 'Digunakan sebelum kata kerja berpindah seperti pergi (ikimasu) untuk menunjukkan tujuan.', exJp: 'にほんへ いきます。', exR: 'Nihon e ikimasu.', exM: 'Saya pergi ke Jepang.' },
+      { p: '～を', title: 'Partikel Objek', desc: 'Menandai objek langsung yang dikenai oleh suatu kata kerja.', exJp: 'パンを たべます。', exR: 'Pan o tabemasu.', exM: 'Saya makan roti.' }
+    ];
+
+    const BADGES = [
+      { id: 'hira', name: 'Pejuang Hiragana', desc: 'Hafal 10+ huruf Hiragana', icon: 'あ', color: 'bg-primaryLight text-primary', check: s => s.mastered.filter(k => k.startsWith('h_')).length >= 10 },
+      { id: 'kata', name: 'Ahli Katakana', desc: 'Hafal 10+ huruf Katakana', icon: 'ア', color: 'bg-emeraldLight text-emeraldSoft', check: s => s.mastered.filter(k => k.startsWith('k_')).length >= 10 },
+      { id: 'kanji', name: 'Penakluk Kanji', desc: 'Hafal 5+ Kanji N5', icon: '漢', color: 'bg-amberSoft text-amberWarm', check: s => s.mastered.filter(k => k.startsWith('j_')).length >= 5 },
+      { id: 'quiz', name: 'Bintang Kuis', desc: 'Selesaikan 1 kuis N5', icon: '<i class="fa-solid fa-star"></i>', color: 'bg-rose-50 text-rose-500', check: s => s.quizzesCompleted >= 1 },
+      { id: 'xp100', name: 'Streak Master', desc: 'Kumpulkan 100+ XP', icon: '<i class="fa-solid fa-fire"></i>', color: 'bg-orange-100 text-orange-500', check: s => s.stars >= 100 }
+    ];
+
+    // ==================== STATE MANAGEMENT ====================
+    const STORAGE_KEY = 'succes_to_japan_state_v1';
+    const defaultState = {
+      stars: 0,
+      streak: 1,
+      lastStudyDate: new Date().toDateString(),
+      mastered: [], // e.g., ['h_あ', 'k_ア', 'j_日']
+      quizzesCompleted: 0,
+      lastModule: 'hiragana'
+    };
+
+    let state = loadState();
+    let currentLessonMod = 'hiragana';
+    let currentKotobaCat = 'Sapaan';
+    let flashcardMod = 'hiragana';
+    let flashcardIndex = 0;
+    let isCardFlipped = false;
+
+    // Quiz runtime variables
+    let selectedQuizCat = 'mixed';
+    let quizQuestions = [];
+    let quizIndex = 0;
+    let quizScore = 0;
+    let currentQuizQuestion = null;
+    let selectedAnswer = null;
+    let quizChecked = false;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return { ...defaultState };
+        const parsed = JSON.parse(raw);
+        // Streak check
+        const today = new Date().toDateString();
+        if (parsed.lastStudyDate !== today) {
+          const yesterday = new Date(Date.now() - 86400000).toDateString();
+          parsed.streak = (parsed.lastStudyDate === yesterday) ? (parsed.streak || 1) + 1 : 1;
+          parsed.lastStudyDate = today;
+        }
+        return { ...defaultState, ...parsed };
+      } catch (e) {
+        return { ...defaultState };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function getLevelInfo(stars) {
+      if (stars >= 250) return { lv: 3, title: 'Master N5', min: 250, next: 500 };
+      if (stars >= 100) return { lv: 2, title: 'Penjelajah', min: 100, next: 250 };
+      return { lv: 1, title: 'Pemula', min: 0, next: 100 };
+    }
+
+    // ==================== AUDIO (WEB SPEECH API) ====================
+    function speakText(text) {
+      try {
+        if (!('speechSynthesis' in window)) return showToast('Audio tidak didukung di browser ini', false);
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ja-JP';
+        utter.rate = 0.85;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {}
+    }
+
+    // ==================== TOAST ====================
+    let toastTimer;
+    function showToast(msg, isSuccess = true) {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-text').textContent = msg;
+      document.getElementById('toast-icon').className = isSuccess
+        ? 'fa-solid fa-circle-check text-emeraldSoft'
+        : 'fa-solid fa-circle-info text-amberWarm';
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2200);
+    }
+
+    // ==================== NAVIGATION ====================
+    function switchTab(tab) {
+      ['home', 'lessons', 'quiz', 'profile'].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
+      });
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const active = btn.dataset.nav === tab;
+        btn.classList.toggle('text-primary', active);
+        btn.classList.toggle('bg-primaryLight', active);
+        btn.classList.toggle('text-muted', !active);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (tab === 'home') renderHome();
+      if (tab === 'lessons') setLessonModule(currentLessonMod);
+      if (tab === 'quiz') renderRewards();
+      if (tab === 'profile') renderProfile();
+    }
+
+    function openLessonModule(mod) {
+      currentLessonMod = mod;
+      state.lastModule = mod === 'flashcard' ? state.lastModule : mod;
+      saveState();
+      switchTab('lessons');
+    }
+
+    // ==================== RENDER HOME ====================
+    function getCategoryProgress(mod) {
+      if (mod === 'hiragana') return { done: state.mastered.filter(k => k.startsWith('h_')).length, total: HIRAGANA.length };
+      if (mod === 'katakana') return { done: state.mastered.filter(k => k.startsWith('k_')).length, total: KATAKANA.length };
+      if (mod === 'kanji') return { done: state.mastered.filter(k => k.startsWith('j_')).length, total: KANJI_N5.length };
+      if (mod === 'kotoba') return { done: state.mastered.filter(k => k.startsWith('w_')).length, total: KOTOBA_N5.reduce((a, b) => a + b.items.length, 0) };
+      return { done: state.mastered.filter(k => k.startsWith('b_')).length, total: BUNPOU_N5.length };
+    }
+
+    function renderHome() {
+      const lv = getLevelInfo(state.stars);
+      document.getElementById('home-streak').textContent = state.streak;
+      document.getElementById('home-stars').textContent = state.stars;
+      document.getElementById('home-level-badge').textContent = `Lv. ${lv.lv} ${lv.title}`;
+
+      const modules = [
+        { id: 'hiragana', icon: 'あ', title: 'Hiragana Dasar', desc: '46 huruf dasar Jepang', color: 'bg-primaryLight text-primary' },
+        { id: 'katakana', icon: 'ア', title: 'Katakana Dasar', desc: '46 huruf kata serapan', color: 'bg-emeraldLight text-emeraldSoft' },
+        { id: 'kanji', icon: '漢', title: 'Kanji JLPT N5', desc: '20 Kanji esensial', color: 'bg-amberSoft text-amberWarm' },
+        { id: 'kotoba', icon: '語', title: 'Kotoba N5', desc: 'Kosakata sehari-hari', color: 'bg-rose-50 text-rose-500' },
+        { id: 'bunpou', icon: '文', title: 'Bunpou N5', desc: 'Pola tata bahasa dasar', color: 'bg-sky-50 text-sky-500' }
+      ];
+
+      // Continue hero card
+      const last = modules.find(m => m.id === (state.lastModule || 'hiragana')) || modules[0];
+      const lp = getCategoryProgress(last.id);
+      const lpct = Math.round((lp.done / lp.total) * 100);
+      document.getElementById('continue-icon').textContent = last.icon;
+      document.getElementById('continue-title').textContent = last.title;
+      document.getElementById('continue-desc').textContent = last.desc;
+      document.getElementById('continue-bar').style.width = `${Math.max(lpct, 4)}%`;
+      document.getElementById('continue-pct').textContent = `${lpct}%`;
+
+      // Upcoming/Main Lessons list
+      const listEl = document.getElementById('home-lessons-list');
+      listEl.innerHTML = modules.map(m => {
+        const p = getCategoryProgress(m.id);
+        const pct = Math.round((p.done / p.total) * 100);
+        return `
+          <div onclick="openLessonModule('${m.id}')" class="bg-white rounded-[20px] p-3.5 shadow-card flex items-center gap-3.5 cursor-pointer active:scale-[0.98] transition">
+            <div class="w-12 h-12 rounded-2xl ${m.color} flex items-center justify-center font-jp font-black text-2xl shrink-0">
+              ${m.icon}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-extrabold text-ink truncate">${m.title}</h3>
+                <span class="text-[11px] font-bold text-muted">${p.done}/${p.total}</span>
+              </div>
+              <p class="text-[11px] font-medium text-muted">${m.desc}</p>
+              <div class="mt-2 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                <div class="h-full bg-primary-gradient rounded-full progress-fill" style="width: ${pct}%"></div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== RENDER LESSONS ====================
+    function setLessonModule(mod) {
+      currentLessonMod = mod;
+      if (mod !== 'flashcard') {
+        state.lastModule = mod;
+        saveState();
+      }
+      document.querySelectorAll('.lesson-tab').forEach(btn => {
+        const active = btn.dataset.mod === mod;
+        btn.className = active
+          ? 'lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-primary-gradient text-white shadow-float transition'
+          : 'lesson-tab shrink-0 px-4 py-2 rounded-full text-xs font-extrabold bg-white text-muted shadow-card transition';
+      });
+
+      const box = document.getElementById('lesson-container');
+      if (mod === 'hiragana' || mod === 'katakana') {
+        const data = mod === 'hiragana' ? HIRAGANA : KATAKANA;
+        const prefix = mod === 'hiragana' ? 'h_' : 'k_';
+        box.innerHTML = `
+          <div class="bg-white rounded-[24px] p-4 shadow-card">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-xs font-extrabold text-ink">46 Karakter ${mod === 'hiragana' ? 'Hiragana' : 'Katakana'}</span>
+              <span class="text-[11px] font-bold text-emeraldSoft">${state.mastered.filter(k => k.startsWith(prefix)).length}/${data.length} Hafal</span>
+            </div>
+            <div class="grid grid-cols-5 gap-2">
+              ${data.map(item => {
+                const key = prefix + item.c;
+                const mastered = state.mastered.includes(key);
+                return `
+                  <button onclick="openCharModal('${mod}', '${item.c}')" class="relative rounded-2xl py-2.5 flex flex-col items-center justify-center border transition active:scale-95 ${mastered ? 'bg-emeraldLight border-emeraldSoft/40 text-ink' : 'bg-bgsoft border-transparent text-ink hover:border-primary/30'}">
+                    ${mastered ? '<i class="fa-solid fa-circle-check text-[9px] text-emeraldSoft absolute top-1 right-1"></i>' : ''}
+                    <span class="font-jp text-2xl font-bold leading-none">${item.c}</span>
+                    <span class="text-[10px] font-bold text-muted mt-1">${item.r}</span>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      } else if (mod === 'kanji') {
+        box.innerHTML = `
+          <div class="grid grid-cols-2 gap-3">
+            ${KANJI_N5.map(k => {
+              const key = 'j_' + k.c;
+              const mastered = state.mastered.includes(key);
+              return `
+                <div onclick="openKanjiModal('${k.c}')" class="bg-white rounded-[22px] p-4 shadow-card flex flex-col items-center text-center cursor-pointer active:scale-95 transition relative border-2 ${mastered ? 'border-emeraldSoft/40' : 'border-transparent'}">
+                  ${mastered ? '<i class="fa-solid fa-circle-check text-emeraldSoft text-sm absolute top-3 right-3"></i>' : ''}
+                  <div class="font-jp text-4xl font-black text-ink mb-1">${k.c}</div>
+                  <div class="text-xs font-extrabold text-primary">${k.m}</div>
+                  <div class="text-[10px] font-semibold text-muted mt-1 truncate w-full">${k.ex.split('=')[0]}</div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (mod === 'kotoba') {
+        const catObj = KOTOBA_N5.find(c => c.cat === currentKotobaCat) || KOTOBA_N5[0];
+        box.innerHTML = `
+          <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+            ${KOTOBA_N5.map(c => `
+              <button onclick="currentKotobaCat='${c.cat}'; setLessonModule('kotoba')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold transition ${c.cat === catObj.cat ? 'bg-amberWarm text-white' : 'bg-white text-muted shadow-card'}">${c.cat}</button>
+            `).join('')}
+          </div>
+          <div class="space-y-2.5">
+            ${catObj.items.map(w => {
+              const key = 'w_' + w.jp;
+              const mastered = state.mastered.includes(key);
+              return `
+                <div class="bg-white rounded-[20px] p-4 shadow-card flex items-center justify-between gap-3">
+                  <div class="min-w-0">
+                    <div class="font-jp text-lg font-extrabold text-ink">${w.jp}</div>
+                    <div class="text-xs font-bold text-primary">${w.r}</div>
+                    <div class="text-xs font-medium text-muted">${w.m}</div>
+                  </div>
+                  <div class="flex items-center gap-2 shrink-0">
+                    <button onclick="speakText('${w.jp.split(' ')[0]}')" class="w-9 h-9 rounded-full bg-primaryLight text-primary flex items-center justify-center active:scale-95 transition">
+                      <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                    <button onclick="toggleMaster('${key}', () => setLessonModule('kotoba'))" class="w-9 h-9 rounded-full flex items-center justify-center active:scale-95 transition ${mastered ? 'bg-emerald-gradient text-white' : 'bg-slate-100 text-muted'}">
+                      <i class="fa-solid fa-check text-xs"></i>
+                    </button>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (mod === 'bunpou') {
+        box.innerHTML = `
+          <div class="space-y-3">
+            ${BUNPOU_N5.map((b, i) => {
+              const key = 'b_' + i;
+              const mastered = state.mastered.includes(key);
+              return `
+                <div class="bg-white rounded-[22px] p-4 shadow-card space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <span class="inline-block px-3 py-1 rounded-full bg-primaryLight text-primary font-jp text-sm font-black">${b.p}</span>
+                      <h3 class="text-sm font-extrabold text-ink mt-2">${b.title}</h3>
+                    </div>
+                    <button onclick="toggleMaster('${key}', () => setLessonModule('bunpou'))" class="px-3 py-1.5 rounded-full text-[10px] font-extrabold transition ${mastered ? 'bg-emeraldLight text-emeraldSoft' : 'bg-slate-100 text-muted'}">
+                      ${mastered ? '<i class="fa-solid fa-check mr-1"></i>Paham' : 'Tandai'}
+                    </button>
+                  </div>
+                  <p class="text-xs font-medium text-muted leading-relaxed">${b.desc}</p>
+                  <div class="bg-bgsoft rounded-2xl p-3 space-y-1 relative">
+                    <button onclick="speakText('${b.exJp}')" class="absolute top-3 right-3 w-8 h-8 rounded-full bg-white text-primary shadow-sm flex items-center justify-center active:scale-95">
+                      <i class="fa-solid fa-volume-high text-xs"></i>
+                    </button>
+                    <div class="font-jp text-sm font-bold text-ink pr-9">${b.exJp}</div>
+                    <div class="text-[11px] font-bold text-primary">${b.exR}</div>
+                    <div class="text-[11px] font-medium text-muted">${b.exM}</div>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (mod === 'flashcard') {
+        renderFlashcardView(box);
+      }
+    }
+
+    // ==================== FLASHCARD 3D ====================
+    function getFlashcardDeck() {
+      if (flashcardMod === 'hiragana') return HIRAGANA.map(x => ({ key: 'h_' + x.c, front: x.c, sub: 'Hiragana', back: x.r, desc: 'Ketuk ikon suara untuk mendengar pelafalan.', audio: x.c }));
+      if (flashcardMod === 'katakana') return KATAKANA.map(x => ({ key: 'k_' + x.c, front: x.c, sub: 'Katakana', back: x.r, desc: 'Digunakan untuk kata serapan asing.', audio: x.c }));
+      if (flashcardMod === 'kanji') return KANJI_N5.map(x => ({ key: 'j_' + x.c, front: x.c, sub: 'Kanji N5', back: x.m, desc: `On: ${x.on} | Kun: ${x.kun}\n${x.ex}`, audio: x.c }));
+      return KOTOBA_N5.flatMap(c => c.items).map(w => ({ key: 'w_' + w.jp, front: w.jp, sub: 'Kotoba N5', back: w.m, desc: w.r, audio: w.jp.split(' ')[0] }));
+    }
+
+    function renderFlashcardView(box) {
+      const deck = getFlashcardDeck();
+      if (flashcardIndex >= deck.length) flashcardIndex = 0;
+      const card = deck[flashcardIndex];
+      isCardFlipped = false;
+
+      box.innerHTML = `
+        <div class="space-y-4">
+          <div class="flex gap-2 overflow-x-auto no-scrollbar">
+            ${['hiragana', 'katakana', 'kanji', 'kotoba'].map(m => `
+              <button onclick="flashcardMod='${m}'; flashcardIndex=0; setLessonModule('flashcard')" class="shrink-0 px-3.5 py-1.5 rounded-full text-[11px] font-extrabold capitalize transition ${flashcardMod === m ? 'bg-emeraldSoft text-white' : 'bg-white text-muted shadow-card'}">${m}</button>
+            `).join('')}
+          </div>
+
+          <div class="text-center text-xs font-bold text-muted">Kartu ${flashcardIndex + 1} dari ${deck.length} • Ketuk kartu untuk membalik</div>
+
+          <div class="flashcard-scene" onclick="flipCard()">
+            <div id="fc-inner" class="flashcard-inner">
+              <div class="flashcard-face bg-white">
+                <span class="px-3 py-1 rounded-full bg-primaryLight text-primary text-[10px] font-extrabold uppercase mb-4">${card.sub}</span>
+                <div class="font-jp text-6xl font-black text-ink">${card.front}</div>
+                <button onclick="event.stopPropagation(); speakText('${card.audio}')" class="mt-6 px-4 py-1.5 rounded-full bg-bgsoft text-primary text-xs font-bold flex items-center gap-1.5">
+                  <i class="fa-solid fa-volume-high"></i> Dengarkan
+                </button>
+              </div>
+              <div class="flashcard-face flashcard-back bg-primary-gradient text-white text-center">
+                <span class="text-[10px] font-bold uppercase tracking-wider text-white/75 mb-2">Arti / Bacaan</span>
+                <div class="text-3xl font-extrabold mb-3">${card.back}</div>
+                <p class="text-xs font-medium text-white/90 whitespace-pre-line">${card.desc}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 pt-1">
+            <button onclick="nextFlashcard(false)" class="py-3.5 rounded-full bg-white text-amberWarm border-2 border-amberWarm/30 text-xs font-extrabold shadow-card active:scale-95 transition">
+              <i class="fa-solid fa-rotate-right mr-1"></i> Ulangi
+            </button>
+            <button onclick="nextFlashcard(true, '${card.key}')" class="py-3.5 rounded-full bg-emerald-gradient text-white text-xs font-extrabold shadow-card active:scale-95 transition">
+              <i class="fa-solid fa-check mr-1"></i> Sudah Hafal
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function flipCard() {
+      isCardFlipped = !isCardFlipped;
+      const el = document.getElementById('fc-inner');
+      if (el) el.classList.toggle('is-flipped', isCardFlipped);
+    }
+
+    function nextFlashcard(markMastered, key) {
+      if (markMastered && key && !state.mastered.includes(key)) {
+        state.mastered.push(key);
+        state.stars += 5;
+        saveState();
+        showToast('Hafal! +5 XP');
+      }
+      flashcardIndex++;
+      renderFlashcardView(document.getElementById('lesson-container'));
+    }
+
+    // ==================== MODALS ====================
+    function openCharModal(mod, char) {
+      const data = mod === 'hiragana' ? HIRAGANA : KATAKANA;
+      const item = data.find(x => x.c === char);
+      const key = (mod === 'hiragana' ? 'h_' : 'k_') + char;
+      const mastered = state.mastered.includes(key);
+
+      document.getElementById('modal-badge').textContent = mod === 'hiragana' ? 'Hiragana' : 'Katakana';
+      document.getElementById('modal-char').textContent = item.c;
+      document.getElementById('modal-romaji').textContent = item.r;
+      document.getElementById('modal-extra').innerHTML = `<div><strong>Tips:</strong> Ketuk tombol Dengarkan untuk melatih pelafalan asli bahasa Jepang.</div>`;
+      document.getElementById('modal-audio-btn').onclick = () => speakText(item.c);
+      const mBtn = document.getElementById('modal-master-btn');
+      mBtn.innerHTML = mastered ? '<i class="fa-solid fa-check"></i> Sudah Hafal' : '<i class="fa-solid fa-bookmark"></i> Tandai Hafal';
+      mBtn.onclick = () => { toggleMaster(key, () => setLessonModule(mod)); closeDetailModal(); };
+      document.getElementById('detail-modal').classList.remove('hidden');
+      speakText(item.c);
+    }
+
+    function openKanjiModal(char) {
+      const k = KANJI_N5.find(x => x.c === char);
+      const key = 'j_' + char;
+      const mastered = state.mastered.includes(key);
+
+      document.getElementById('modal-badge').textContent = 'Kanji JLPT N5';
+      document.getElementById('modal-char').textContent = k.c;
+      document.getElementById('modal-romaji').textContent = k.m;
+      document.getElementById('modal-extra').innerHTML = `
+        <div><strong>Onyomi:</strong> ${k.on}</div>
+        <div><strong>Kunyomi:</strong> ${k.kun}</div>
+        <div><strong>Contoh:</strong> ${k.ex}</div>
+      `;
+      document.getElementById('modal-audio-btn').onclick = () => speakText(k.ex.split(' ')[0]);
+      const mBtn = document.getElementById('modal-master-btn');
+      mBtn.innerHTML = mastered ? '<i class="fa-solid fa-check"></i> Sudah Hafal' : '<i class="fa-solid fa-bookmark"></i> Tandai Hafal';
+      mBtn.onclick = () => { toggleMaster(key, () => setLessonModule('kanji')); closeDetailModal(); };
+      document.getElementById('detail-modal').classList.remove('hidden');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detail-modal').classList.add('hidden');
+    }
+
+    function toggleMaster(key, cb) {
+      if (state.mastered.includes(key)) {
+        state.mastered = state.mastered.filter(k => k !== key);
+        showToast('Dihapus dari hafalan', false);
+      } else {
+        state.mastered.push(key);
+        state.stars += 5;
+        showToast('Tersimpan! +5 XP');
+      }
+      saveState();
+      if (cb) cb();
+    }
+
+    function openApkGuide() { document.getElementById('apk-modal').classList.remove('hidden'); }
+    function closeApkGuide() { document.getElementById('apk-modal').classList.add('hidden'); }
+    function confirmReset() { document.getElementById('confirm-modal').classList.remove('hidden'); }
+    function closeConfirmModal() { document.getElementById('confirm-modal').classList.add('hidden'); }
+    function executeReset() {
+      state = { ...defaultState };
+      saveState();
+      closeConfirmModal();
+      showToast('Progres berhasil direset', false);
+      switchTab('home');
+    }
+
+    // ==================== QUIZ & REWARDS ====================
+    function setQuizSubTab(sub) {
+      const isQuiz = sub === 'quiz';
+      document.getElementById('panel-quiz').classList.toggle('hidden', !isQuiz);
+      document.getElementById('panel-rewards').classList.toggle('hidden', isQuiz);
+      document.getElementById('subtab-quiz-btn').className = isQuiz
+        ? 'flex-1 py-2 rounded-full text-xs font-extrabold bg-primary-gradient text-white transition'
+        : 'flex-1 py-2 rounded-full text-xs font-extrabold text-muted transition';
+      document.getElementById('subtab-rewards-btn').className = !isQuiz
+        ? 'flex-1 py-2 rounded-full text-xs font-extrabold bg-primary-gradient text-white transition'
+        : 'flex-1 py-2 rounded-full text-xs font-extrabold text-muted transition';
+      if (!isQuiz) renderRewards();
+    }
+
+    function selectQuizCategory(cat, el) {
+      selectedQuizCat = cat;
+      document.querySelectorAll('.quiz-cat-btn').forEach(b => {
+        b.classList.remove('border-primary', 'bg-primaryLight', 'text-primary');
+        b.classList.add('border-slate-100', 'bg-slate-50', 'text-ink');
+      });
+      el.classList.remove('border-slate-100', 'bg-slate-50', 'text-ink');
+      el.classList.add('border-primary', 'bg-primaryLight', 'text-primary');
+    }
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    function buildQuizPool(cat) {
+      const hPool = HIRAGANA.map(x => ({ type: 'Hiragana', prompt: x.c, answer: x.r, audio: x.c, all: HIRAGANA.map(y => y.r) }));
+      const kPool = KATAKANA.map(x => ({ type: 'Katakana', prompt: x.c, answer: x.r, audio: x.c, all: KATAKANA.map(y => y.r) }));
+      const jPool = KANJI_N5.map(x => ({ type: 'Kanji N5', prompt: x.c, answer: x.m, audio: x.c, all: KANJI_N5.map(y => y.m) }));
+      const wAll = KOTOBA_N5.flatMap(c => c.items);
+      const wPool = wAll.map(x => ({ type: 'Kotoba N5', prompt: x.jp.split(' ')[0], answer: x.m, audio: x.jp.split(' ')[0], all: wAll.map(y => y.m) }));
+
+      let pool = [];
+      if (cat === 'hiragana') pool = hPool;
+      else if (cat === 'katakana') pool = kPool;
+      else if (cat === 'kanji') pool = jPool;
+      else if (cat === 'kotoba') pool = wPool;
+      else pool = [...hPool, ...kPool, ...jPool, ...wPool];
+
+      return shuffle(pool).slice(0, 5).map(q => {
+        const distractors = shuffle([...new Set(q.all)].filter(a => a !== q.answer)).slice(0, 3);
+        return { ...q, options: shuffle([q.answer, ...distractors]) };
+      });
+    }
+
+    function startQuiz() {
+      quizQuestions = buildQuizPool(selectedQuizCat);
+      quizIndex = 0;
+      quizScore = 0;
+      document.getElementById('quiz-setup').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-active').classList.remove('hidden');
+      showQuizQuestion();
+    }
+
+    function showQuizQuestion() {
+      currentQuizQuestion = quizQuestions[quizIndex];
+      selectedAnswer = null;
+      quizChecked = false;
+
+      document.getElementById('quiz-progress-bar').style.width = `${((quizIndex + 1) / quizQuestions.length) * 100}%`;
+      document.getElementById('quiz-counter').textContent = `${quizIndex + 1} / ${quizQuestions.length}`;
+      document.getElementById('quiz-q-badge').textContent = currentQuizQuestion.type;
+      document.getElementById('quiz-q-prompt').textContent = currentQuizQuestion.prompt;
+      document.getElementById('quiz-feedback').classList.add('hidden');
+
+      const actionBtn = document.getElementById('quiz-action-btn');
+      actionBtn.textContent = 'Periksa';
+      actionBtn.disabled = true;
+      actionBtn.className = 'w-full py-3.5 rounded-full bg-slate-300 text-white text-sm font-extrabold transition';
+
+      const optEl = document.getElementById('quiz-options');
+      optEl.innerHTML = currentQuizQuestion.options.map(opt => `
+        <button onclick="selectQuizOption('${opt.replace(/'/g, "\\'")}', this)" class="quiz-opt-btn p-4 rounded-2xl border-2 border-slate-100 bg-bgsoft text-ink text-sm font-extrabold transition active:scale-95">
+          ${opt}
+        </button>
+      `).join('');
+    }
+
+    function selectQuizOption(opt, btn) {
+      if (quizChecked) return;
+      selectedAnswer = opt;
+      document.querySelectorAll('.quiz-opt-btn').forEach(b => {
+        b.classList.remove('border-primary', 'bg-primaryLight', 'text-primary');
+        b.classList.add('border-slate-100', 'bg-bgsoft', 'text-ink');
+      });
+      btn.classList.remove('border-slate-100', 'bg-bgsoft', 'text-ink');
+      btn.classList.add('border-primary', 'bg-primaryLight', 'text-primary');
+
+      const actionBtn = document.getElementById('quiz-action-btn');
+      actionBtn.disabled = false;
+      actionBtn.className = 'w-full py-3.5 rounded-full bg-primary-gradient text-white text-sm font-extrabold shadow-float transition';
+    }
+
+    function handleQuizAction() {
+      if (!quizChecked) {
+        quizChecked = true;
+        const isCorrect = selectedAnswer === currentQuizQuestion.answer;
+        const fb = document.getElementById('quiz-feedback');
+        const fbIcon = document.getElementById('quiz-feedback-icon');
+        const fbTitle = document.getElementById('quiz-feedback-title');
+        const fbDesc = document.getElementById('quiz-feedback-desc');
+
+        fb.classList.remove('hidden');
+        if (isCorrect) {
+          quizScore++;
+          state.stars += 10;
+          saveState();
+          fb.className = 'rounded-[20px] p-4 flex items-center gap-3 bg-emeraldLight text-emerald-900 pop-in';
+          fbIcon.className = 'w-9 h-9 rounded-full flex items-center justify-center text-white text-base shrink-0 bg-emeraldSoft';
+          fbIcon.innerHTML = '<i class="fa-solid fa-check"></i>';
+          fbTitle.textContent = 'Benar! +10 XP';
+          fbDesc.textContent = `Hebat! Jawaban "${currentQuizQuestion.answer}" tepat.`;
+        } else {
+          fb.className = 'rounded-[20px] p-4 flex items-center gap-3 bg-rose-50 text-rose-900 pop-in';
+          fbIcon.className = 'w-9 h-9 rounded-full flex items-center justify-center text-white text-base shrink-0 bg-rose-500';
+          fbIcon.innerHTML = '<i class="fa-solid fa-xmark"></i>';
+          fbTitle.textContent = 'Kurang Tepat';
+          fbDesc.textContent = `Jawaban yang benar: ${currentQuizQuestion.answer}`;
+        }
+
+        const actionBtn = document.getElementById('quiz-action-btn');
+        actionBtn.textContent = quizIndex < quizQuestions.length - 1 ? 'Soal Berikutnya' : 'Lihat Hasil';
+      } else {
+        quizIndex++;
+        if (quizIndex < quizQuestions.length) {
+          showQuizQuestion();
+        } else {
+          state.quizzesCompleted++;
+          saveState();
+          document.getElementById('quiz-active').classList.add('hidden');
+          document.getElementById('quiz-result').classList.remove('hidden');
+          document.getElementById('quiz-res-score').textContent = `${quizScore} / ${quizQuestions.length}`;
+          document.getElementById('quiz-res-xp').textContent = `+${quizScore * 10} XP`;
+        }
+      }
+    }
+
+    function quitQuiz() {
+      document.getElementById('quiz-active').classList.add('hidden');
+      document.getElementById('quiz-result').classList.add('hidden');
+      document.getElementById('quiz-setup').classList.remove('hidden');
+    }
+
+    function renderRewards() {
+      const lv = getLevelInfo(state.stars);
+      const pct = Math.min(100, Math.round(((state.stars - lv.min) / (lv.next - lv.min)) * 100));
+      document.getElementById('rewards-level-title').textContent = `Level ${lv.lv} • ${lv.title}`;
+      document.getElementById('rewards-stars').textContent = `${state.stars} XP`;
+      document.getElementById('rewards-next-xp').textContent = `${state.stars} / ${lv.next} XP`;
+      document.getElementById('rewards-level-bar').style.width = `${Math.max(pct, 6)}%`;
+
+      document.getElementById('badges-grid').innerHTML = BADGES.map(b => {
+        const unlocked = b.check(state);
+        return `
+          <div class="bg-white rounded-[22px] p-4 shadow-card text-center space-y-2 ${unlocked ? '' : 'opacity-50 grayscale'}">
+            <div class="w-12 h-12 mx-auto rounded-2xl ${b.color} flex items-center justify-center text-2xl font-jp font-black">
+              ${b.icon}
+            </div>
+            <div class="text-xs font-extrabold text-ink">${b.name}</div>
+            <div class="text-[10px] font-medium text-muted">${b.desc}</div>
+            <span class="inline-block px-2.5 py-0.5 rounded-full text-[9px] font-extrabold ${unlocked ? 'bg-emeraldLight text-emeraldSoft' : 'bg-slate-100 text-muted'}">
+              ${unlocked ? 'Terbuka' : 'Terkunci'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== RENDER PROFILE ====================
+    function renderProfile() {
+      const lv = getLevelInfo(state.stars);
+      const unlockedCount = BADGES.filter(b => b.check(state)).length;
+      document.getElementById('profile-level-label').textContent = `Level ${lv.lv} • ${lv.title}`;
+      document.getElementById('profile-stars').textContent = state.stars;
+      document.getElementById('profile-mastered').textContent = state.mastered.length;
+      document.getElementById('profile-badges').textContent = `${unlockedCount}/${BADGES.length}`;
+
+      const cats = [
+        { id: 'hiragana', label: 'Hiragana', color: 'bg-primary-gradient' },
+        { id: 'katakana', label: 'Katakana', color: 'bg-emerald-gradient' },
+        { id: 'kanji', label: 'Kanji N5', color: 'bg-amber-gradient' },
+        { id: 'kotoba', label: 'Kotoba N5', color: 'bg-rose-400' },
+        { id: 'bunpou', label: 'Bunpou N5', color: 'bg-sky-400' }
+      ];
+
+      document.getElementById('profile-progress-list').innerHTML = cats.map(c => {
+        const p = getCategoryProgress(c.id);
+        const pct = Math.round((p.done / p.total) * 100);
+        return `
+          <div class="space-y-1.5">
+            <div class="flex justify-between text-xs font-bold">
+              <span class="text-ink">${c.label}</span>
+              <span class="text-muted">${p.done}/${p.total} (${pct}%)</span>
+            </div>
+            <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full ${c.color} rounded-full progress-fill" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ==================== INIT ====================
+    window.addEventListener('DOMContentLoaded', () => {
+      switchTab('home');
+    });
+  </script>
+</body>
+</html>
